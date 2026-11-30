@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عنوان السمينار</title>
+  <style>
+    body { font-family: Tahoma, sans-serif; background: #f4f4f9; margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; }
+    .slide { background: #fff; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); max-width: 600px; width: 90%; text-align: center; }
+    h1 { color: #2c3e50; }
+    p { color: #555; font-size: 18px; line-height: 1.6; }
+    button { background: #0070f3; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 16px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+
+  <div class="slide" id="content">
+    <h1 id="title">عنوان السمينار الرئيسي</h1>
+    <p id="text">إعداد الطالب: اكتب اسمك هنا<br>إشراف: اسم الأستاذ</p>
+    <button onclick="nextSlide()">الشريحة التالية ⬅️</button>
+  </div>
+
+  <script>
+    // أضف شرائح السمينار هنا بسهولة
+    const slides = [
+     
+      { title: "شكراً لحسن استماعكم", text: "هل يوجد أي سؤال أو استفسار؟" }
+    ];
+
+    let index = 0;
+    function nextSlide() {
+      index = (index + 1) % slides.length;
+      document.getElementById("title").innerText = slides[index].title;
+      document.getElementById("text").innerHTML = slides[index].text;
+    }
+  </script>
+
+</body>
+</html>
